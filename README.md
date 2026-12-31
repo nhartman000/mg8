@@ -95,7 +95,9 @@ A `.g8son` file may contain multiple gates. Every gate execution attempt receive
 - [`examples/basic.mg8`](examples/basic.mg8) — minimal `.mg8` unit example
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — unit/runtime architecture
 - [`docs/FILE_FAMILY.md`](docs/FILE_FAMILY.md) — cross-repository file-family registry and authority map
+- [`docs/ORK.md`](docs/ORK.md) — ORK engineering-standard landing page (intended standalone name: `mg8-ork`)
 - [`spec/ork_reference_profile.md`](spec/ork_reference_profile.md) — interim `.ork` orchestration reference profile
+- [`spec/policy_authority_replay_v0.1.md`](spec/policy_authority_replay_v0.1.md) — policy-owner / operator separation, replay and conformance requirements
 - [`spec/mg8pk_v1.md`](spec/mg8pk_v1.md) — baseline `.mg8pk` package-role specification
 - [`docs/PROVENANCE.md`](docs/PROVENANCE.md) — provenance and scope boundary
 
