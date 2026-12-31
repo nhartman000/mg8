@@ -144,3 +144,9 @@ universal.
   `.ork` instance, `T.O.T.E-loops/orchestration/tote_population_mesh.ork`
   (ORK/1.0 block syntax), which is the actual syntax adopted here —
   superseding the earlier JSON-only sketch.
+
+## Policy authority and runtime-controlled execution
+
+Under the [Policy Authority and Independent Replay profile v0.1](policy_authority_replay_v0.1.md), ORK is the operator/runtime-controlled sequencing and position contract. The rule owner approves G8SON and the applicable workflow/coverage rules (BONIT where supported), the context provider supplies GST, and the operator runs the approved gates. The runtime resolves ordering, dependencies, branching and bounded retries under the declared profile, and writes QSON with the realized sequence and reasons. No model or customer is permitted to change authoritative gate coverage, choose a more permissive order or treat an unresolved required gate as admission.
+
+This does not put domain policy inside ORK v0.3: the invariant header/BONIT split is preserved. Runtime-generated ORK revisions are bound to policy and context versions, with every material revision recorded. A reviewer with the declared execution profile and authorized evidence can re-run the resolved order. ORK is orchestration, not policy ownership or proof of correct rules. The block grammar and supported JSON runtime profiles remain distinct.
