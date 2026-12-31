@@ -204,3 +204,9 @@ flow.ork
 This document defines the `.mg8` unit and its place in the MG8 file family.
 
 It does not fully specify the independent grammars for `.ork`, `.gst`, `.g8son`, `.qson`, or `.mg8pk`; those require their own versioned specifications.
+
+## 14. Policy ownership and independent replay
+
+The [Policy Authority and Independent Replay profile v0.1](policy_authority_replay_v0.1.md) adds a versioned cross-file engineering-standard contract to the existing unit semantics. Under that profile, the rule owner approves and signs the G8SON gate set, the context provider supplies GST, the distinct operator runs the approved gates in the resolved ORK sequence, and the runtime writes QSON. The decision authority retains final approval. The unit binds these resources and the reviewer can re-run the declared checks using the authorized container and evidence.
+
+A container may be issued with unpopulated context and an empty trace, but its approved policy and mandatory coverage cannot be overwritten by context submission. Model-proposed rules require policy-authorized acceptance; application-supplied PASS is not an admission result. The profile specifies an additional trust and replay contract, not a change to the current resource-binding manifest schema. Its conformance acceptance vectors are targets rather than certified runtime capabilities.
