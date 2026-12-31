@@ -13,6 +13,19 @@ The standard consists of the MGate container/file family, a conforming execution
 
 ## 2. Separation of authority
 
+The following shared ownership table is the central engineering contract, reproduced verbatim in the file-family landing pages.
+
+| Seat | Owns / controls | Responsibility |
+|---|---|---|
+| **Rule owner** | `.g8son` — signed, versioned gate definitions | Writes and approves the gates and required coverage. The rule owner does not operate the independent checking process. |
+| **Context provider** | `.gst` — structured state, request and evidence | Supplies the context and evidence, never the rule owner's gates. |
+| **Operator** | MG8 runtime; resolved `.ork` under the approved profile | Runs the gates in the prescribed sequence and writes the `.qson` record. Does not rewrite the rules or approve the final action. |
+| **Container distributor** | `.mg8` — portable execution unit | Binds and exchanges the authorized gate, context, orchestration and trace resources. |
+| **Decision authority** | Final approval or release | Retains authority over the consequential action. Admission by MG8 does not itself authorize release. |
+| **Independent reviewer** | Authorized container and replay material | Re-runs the checks and verifies the runtime-generated QSON against the bound policy and context, rather than relying on an application self-attestation. |
+
+### Detailed artifact responsibilities
+
 | Artifact / role | Responsible party | Responsibility |
 |---|---|---|
 | `.g8son` | Policy owner or authorized delegate | Authors, approves, versions and signs the gates and required gate coverage. Owns the rules, not the customer's answers. |
@@ -44,7 +57,7 @@ Canonical G8SON gate results remain PASS, FAIL and INTERMEDIATE. At the case bou
 |---|---|
 | ADMITTED | Every applicable required admission gate resolved PASS, coverage is complete, and the declared terminal route was reached. |
 | HELD | A required gate failed, a mandatory authorization or integrity check failed, or a required evaluation remains unresolved without an approved evidence-request route. |
-| NEEDS_MORE | No known required failure allows admission; an unresolved requirement has an identified evidence gap or approved information/review route. State exactly what is missing. If a required gate is known to fail, report HELD even if other gaps also exist. |
+| NEEDS_MORE | No required gate is known to have failed; an unresolved requirement has an identified evidence gap or approved information/review route. State exactly what is missing. If a required gate is known to fail, report HELD even if other gaps also exist. |
 
 Neither HELD nor NEEDS_MORE authorizes the action. A weighted score cannot disguise a failed or unresolved mandatory gate. An override is an authorized, auditable superseding decision, never an edit to an original result or permission to bypass an unresolved required admission gate in this profile.
 
